@@ -46,7 +46,7 @@ All commands are prefixed with `5h` or `/5h` (it does not matter which is used).
 
 `5h checkForUpdates` checks for updates to 5zig-HUD. alias: `5h cfu`
 
-`5h save` saves any settings changed with commands so they persist upon next run of 5zig-HUD. alias: `5h cfu`
+`5h save` saves any settings changed with commands so they persist upon next run of 5zig-HUD. alias: `5h s`
 
 `5h toggleUpdater` enables/disables the update notification. alias: `5h tu`
 
