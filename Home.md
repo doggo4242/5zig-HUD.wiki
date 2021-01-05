@@ -30,6 +30,10 @@ DeathTimerAlignment sets the alignment of the death timer. 0 is horizontal, 1 is
 
 DeathTimerEnabled enables/disables the death timer. 0 is disabled, 1 is enabled.
 
+NavX sets the x coordinate of the navigation compass.
+
+NavY sets the y coordinate of the navigation compass.
+
 UpdaterEnabled enables/disables the update notification. 0 is disabled, 1 is enabled.
 ## Commands
 All commands are prefixed with `5h` or `/5h` (it does not matter which is used). Messages displayed by commands are only visible to the client player.
@@ -86,6 +90,14 @@ All commands are prefixed with `5h` or `/5h` (it does not matter which is used).
 
 `5h listCoords` lists all location coordinates. alias: `5h lc`
 
+`5h nav` navigates to a specified location. Takes the name of the location or x y and z coordinates as argument(s). alias: `5h n`
+
+`5h setNavX` sets the x coordinate of the navigation compass. Takes the desired x coordinate as an argument. alias: `5h snx`
+
+`5h setNavY` sets the y coordinate of the navigation compass. Takes the desired y coordinate as an argument. alias: `5h sny`
+
+`5h finishNav` stops navigation. alias: `5h fn`
+
 ### Aliases
 Command aliases are a shorthand version of the command they run. Every alias is made up of the first letters of each word in the command, converted to lowercase.
 
@@ -123,3 +135,13 @@ Using the commands `addMacro` and `delMacro`, one can add and remove macros. For
 Macro config file:
 
 The macro config file is created on the first run of 5zig-HUD, or if it does not exist. Macros are saved in the format `<macro name>;<command to run/text to send>` and are separated by newlines. You can add macros via the config file, but to avoid potential issues, it is recommended to use commands.
+
+### Navigation System
+
+5zig-HUD's navigation system is a simple navigation system that shows a compass pointing towards the destination coordinates and the degree value of the compass (it is best to have degrees be close to 0). It accepts the location names of coordinates saved with 5zig-HUD and xyz coordinates. It navigates based on the horizontal (XZ) plane, thus it does not take the Y value into account. To use, run `5h nav <location name>` or `5h nav <x> <y> <z>`. A compass icon and text showing the degree value of the compass will appear, pointing to the location entered. The degree value ranges from [-180, 180].
+
+Demo (see bottom right corner): 
+
+The bedrock pillar is the destination
+
+![NavDemo](https://raw.githubusercontent.com/doggo4242/5zig-HUD/main/NavDemo.png)
