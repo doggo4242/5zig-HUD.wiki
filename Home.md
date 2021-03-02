@@ -1,4 +1,18 @@
 # 5zig-HUD
+
+* [Install](#Install)
+* [Features](#Features)
+* [Configuration](#Configuration)
+* [Commands](#Commands)
+  * [Aliases](#Aliases)
+  * [Examples](#Examples)
+  * [Arguments](#Arguments)
+* [Mapping](#Mapping)
+  * [Mapping config file](#Mapping-config-file)
+* [Macros](#Macros)
+  * [Macro config file](#Macro-config-file)
+* [Navigation System](#Navigation-System)
+
 ## Install
 To install, download the latest release from the releases page, then move the .jar into your mods folder. 
 ## Features
@@ -101,7 +115,7 @@ All commands are prefixed with `5h` or `/5h` (it does not matter which is used).
 ### Aliases
 Command aliases are a shorthand version of the command they run. Every alias is made up of the first letters of each word in the command, converted to lowercase.
 
-Examples: 
+### Examples: 
 
 The alias of `5h dump` is `5h d`.
 
@@ -113,15 +127,15 @@ Example:
 
 In `5h setHUDX 100`, the argument is 100.
 
-### Mapping
+## Mapping
 
 Using the four commands `saveCoords`, `saveCurrentCoords`, `getCoords`, and `delCoords`, one can store the coordinates of various locations. For example, if I wanted to save a location called "home", and I was currently at said location, I would run `/5h saveCurrentCoords home`. Then to get the coordinates, I would run `/5h getCoords home`. If I was not at the location but knew the coordinates, I could run `/5h saveCoords home 100 70 100`. If I wanted to delete the coordinates, I would run `/5h delCoords home`. To list all locations and their coordinates, run `/5h listCoords`.
 
-Mapping config file:
+### Mapping config file:
 
 The mapping config file is created on the first run of 5zig-HUD, or if it does not exist. Mappings are saved in the format `<location name>;X: <x coordinate> Y: <y coordinate> Z: <z coordinate>` and separated by newlines. You can add mappings via the config file, but to avoid potential issues, it is recommended to use commands.
 
-### Macros
+## Macros
 
 Using the commands `addMacro` and `delMacro`, one can add and remove macros. For example, if I wanted to make a macro called "h" that then sent "Hi, how's it going" to the chat, I would run `/5h addMacro h Hi, how's it going`. To use the macro, I would enter "h" in the chat, and it would automatically expand to "Hi, how's it going". If I wanted to delete this macro, I would run `/5h delMacro h`. To list all macros, run `/5h listMacros`. Macros can be used on 5zig-HUD commands as well as any other command, however, you cannot have a macro for a macro due to how the parser works. Macros for commands work in the same way as they do for text. If I wanted to add a macro that would teleport me to X: 0 Y: 71 Z: 0 when I entered "home", I would run `/5h addMacro home /tp @s 0 71 0`. A visualization of the examples is shown below:
 
@@ -132,11 +146,11 @@ Using the commands `addMacro` and `delMacro`, one can add and remove macros. For
 *Player is teleported to X: 0 Y: 71 Z: 0*
 ```
 
-Macro config file:
+### Macro config file:
 
 The macro config file is created on the first run of 5zig-HUD, or if it does not exist. Macros are saved in the format `<macro name>;<command to run/text to send>` and are separated by newlines. You can add macros via the config file, but to avoid potential issues, it is recommended to use commands.
 
-### Navigation System
+## Navigation System
 
 5zig-HUD's navigation system is a simple navigation system that shows a compass pointing towards the destination coordinates and the degree value of the compass (it is best to have degrees be close to 0). It accepts the location names of coordinates saved with 5zig-HUD and xyz coordinates. It navigates based on the horizontal (XZ) plane, thus it does not take the Y value into account. To use, run `5h nav <location name>` or `5h nav <x> <y> <z>`. A compass icon and text showing the degree value of the compass will appear, pointing to the location entered. The degree value ranges from [-180, 180].
 
