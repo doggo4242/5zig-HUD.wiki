@@ -48,6 +48,8 @@ NavX sets the x coordinate of the navigation compass.
 
 NavY sets the y coordinate of the navigation compass.
 
+NavToDeathEnabled enables/disables the navigation system on death. 0 is disabled, 1 is enabled.
+
 UpdaterEnabled enables/disables the update notification. 0 is disabled, 1 is enabled.
 ## Commands
 All commands are prefixed with `5h` or `/5h` (it does not matter which is used). Messages displayed by commands are only visible to the client player.
@@ -70,45 +72,55 @@ All commands are prefixed with `5h` or `/5h` (it does not matter which is used).
 
 `5h help` displays a message showing available commands and their purpose. alias: `5h h`
 
-`5h setHUDX` sets the x coordinate of the HUD. This command takes 1 argument. alias: `5h shx`
+`5h setHUDX <x>` sets the x coordinate of the HUD. This command takes 1 argument. alias: `5h shx`
 
-`5h setHUDY` sets the y coordinate of the HUD. This command takes 1 argument. alias: `5h shy`
+`5h setHUDY <y>` sets the y coordinate of the HUD. This command takes 1 argument. alias: `5h shy`
 
-`5h setArmorX` sets the x coordinate of the armor pane. This command takes 1 argument. alias: `5h sax`
+`5h setArmorX <x>` sets the x coordinate of the armor pane. This command takes 1 argument. alias: `5h sax`
 
-`5h setArmorY` sets the y coordinate of the armor pane. This command takes 1 argument. alias: `5h say`
+`5h setArmorY <y>` sets the y coordinate of the armor pane. This command takes 1 argument. alias: `5h say`
 
-`5h setArmorAlignment` sets the alignment of the armor pane. This command takes 1 argument. alias: `5h saa`
+`5h setArmorAlignment <0|1>` sets the alignment of the armor pane. This command takes 1 argument. alias: `5h saa`
 
-`5h setHUDAlignment` sets the alignment of the HUD. This command takes 1 argument. alias: `5h sha`
+`5h setHUDAlignment <0|1>` sets the alignment of the HUD. This command takes 1 argument. alias: `5h sha`
 
-`5h setDeathTimerAlignment` sets the alignment of the death timer. This command takes 1 argument. alias: `5h sdta`
+`5h setDeathTimerAlignment <0|1>` sets the alignment of the death timer. This command takes 1 argument. alias: `5h sdta`
 
 `5h reset` resets all settings to defaults. alias: `5h r`
 
 `5h updaterOffSave` internal command used by update notification disabler. Disables updater and saves settings. alias: `5h uos`
 
-`5h saveCoords` saves specified coordinates. Takes a name for the location and the x, y, and z values of the coordinates as arguments. alias: `5h sc`
+`5h saveCoords <location name> <x> <y> <z>` saves specified coordinates. Takes a name for the location and the x, y, and z values of the coordinates as arguments. alias: `5h sc`
 
-`5h saveCurrentCoords` saves current coordinates. Takes a name for the location as an argument. alias: `5h scc`
+`5h saveCurrentCoords <location name>` saves current coordinates. Takes a name for the location as an argument. alias: `5h scc`
 
-`5h addMacro` adds a macro. Takes a *one word* name for the macro and the text/command to run as arguments. alias: `5h am`
+`5h addMacro <macro name> <macro>` adds a macro. Takes a *one word* name for the macro and the text/command to run as arguments. alias: `5h am`
 
-`5h delMacro` deletes a macro. Takes the name of the macro as an argument. alias: `5h dm`
+`5h delMacro <macro>` deletes a macro. Takes the name of the macro as an argument. alias: `5h dm`
 
-`5h getCoords` gets the coordinates of a specified location. Takes the name of the location as an argument. alias: `5h gc`
+`5h getCoords <location>` gets the coordinates of a specified location. Takes the name of the location as an argument. alias: `5h gc`
 
-`5h delCoords` deletes the coordinates of a specified location. Takes the name of the location as an argument. alias: `5h dc`
+`5h delCoords <location>` deletes the coordinates of a specified location. Takes the name of the location as an argument. alias: `5h dc`
 
 `5h listMacros` lists all macros. alias: `5h lm`
 
-`5h listCoords` lists all location coordinates. alias: `5h lc`
+`5h addAction <action name> <action 1>:<action 2>...` Adds an action. Takes the action name and the desired commands separated by `:` as arguments. alias: `5h aa`
 
-`5h nav` navigates to a specified location. Takes the name of the location or x y and z coordinates as argument(s). alias: `5h n`
+`5h delAction <action name>` Deletes an action. Takes the action name 
 
-`5h setNavX` sets the x coordinate of the navigation compass. Takes the desired x coordinate as an argument. alias: `5h snx`
+`5h listCoords` lists location coordinates for the current world, as well as global coordinates. alias: `5h lc`
 
-`5h setNavY` sets the y coordinate of the navigation compass. Takes the desired y coordinate as an argument. alias: `5h sny`
+`5h listAllCoords` lists location coordinates for all worlds, as well as global coordinates. alias: `5h lac`
+
+`5h setLocationDimension <location> <0|1|2>` sets the dimension of a specified location and sets its world to the current world. Takes the name of the location and 0, 1, or 2 (representing the Overworld, Nether, and End, respectively) as arguments. alias: `5h sld`
+
+`5h setLocationWorld <location>` sets the world of a specified location to the current world. Takes the name of the location as an argument. alias: `5h slw`
+
+`5h nav <location>|<x> <y> <z>` navigates to a specified location. Takes the name of the location or x y and z coordinates as argument(s). alias: `5h n`
+
+`5h setNavX <x>` sets the x coordinate of the navigation compass. Takes the desired x coordinate as an argument. alias: `5h snx`
+
+`5h setNavY <y>` sets the y coordinate of the navigation compass. Takes the desired y coordinate as an argument. alias: `5h sny`
 
 `5h finishNav` stops navigation. alias: `5h fn`
 
