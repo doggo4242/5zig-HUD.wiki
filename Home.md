@@ -8,10 +8,14 @@
   * [Examples](#Examples)
   * [Arguments](#Arguments)
 * [Mapping](#Mapping)
+  * [Updating mappings for 5zig-HUD v0.3.4+](#updating-mappings-for-version-034)
   * [Mapping config file](#Mapping-config-file)
 * [Macros](#Macros)
   * [Macro config file](#Macro-config-file)
+* [Actions](#Actions)
+  * [Actions config file](#Actions-config-file)
 * [Navigation System](#Navigation-System)
+* [Contributor Notes](#Contributor-Notes)
 
 ## Install
 To install, download the latest release from the releases page, then move the .jar into your mods folder. 
@@ -106,7 +110,9 @@ All commands are prefixed with `5h` or `/5h` (it does not matter which is used).
 
 `5h addAction <action name> <action 1>:<action 2>...` Adds an action. Takes the action name and the desired commands separated by `:` as arguments. alias: `5h aa`
 
-`5h delAction <action name>` Deletes an action. Takes the action name 
+`5h delAction <action name>` Deletes an action. Takes the action name as an argument. alias: `5h da`
+
+`5h listActions` Lists all actions. alias: `5h la`
 
 `5h listCoords` lists location coordinates for the current world, as well as global coordinates. alias: `5h lc`
 
@@ -143,9 +149,13 @@ In `5h setHUDX 100`, the argument is 100.
 
 Using the four commands `saveCoords`, `saveCurrentCoords`, `getCoords`, and `delCoords`, one can store the coordinates of various locations. For example, if I wanted to save a location called "home", and I was currently at said location, I would run `/5h saveCurrentCoords home`. Then to get the coordinates, I would run `/5h getCoords home`. If I was not at the location but knew the coordinates, I could run `/5h saveCoords home 100 70 100`. If I wanted to delete the coordinates, I would run `/5h delCoords home`. To list all locations and their coordinates, run `/5h listCoords`.
 
+### Updating mappings for version 0.3.4+
+
+5zig-HUD v0.3.4 introduces an updated mapping system that now stores the dimension of the mapping and its world. This allows per-world (and possibly, in the future, per-dimension) mappings. The commands `setLocationDimension` and `setLocationWorld` allow you to update mappings from v0.3.3 and before to the new system. See [command docs](#commands) for usage instructions. It is strongly advised to update your mappings now as these commands and general support for the old system will be removed in a future release.
+
 ### Mapping config file:
 
-The mapping config file is created on the first run of 5zig-HUD, or if it does not exist. Mappings are saved in the format `<location name>;X: <x coordinate> Y: <y coordinate> Z: <z coordinate>` and separated by newlines. You can add mappings via the config file, but to avoid potential issues, it is recommended to use commands.
+The mapping config file is created on the first run of 5zig-HUD, or if it does not exist. Mappings are saved in the format `<location name>;<x coordinate> <y coordinate> <z coordinate> <dimension> <world name/server IP>` and separated by newlines. You can manage mappings via the config file, but to avoid potential issues, it is recommended to use commands.
 
 ## Macros
 
@@ -160,7 +170,15 @@ Using the commands `addMacro` and `delMacro`, one can add and remove macros. For
 
 ### Macro config file:
 
-The macro config file is created on the first run of 5zig-HUD, or if it does not exist. Macros are saved in the format `<macro name>;<command to run/text to send>` and are separated by newlines. You can add macros via the config file, but to avoid potential issues, it is recommended to use commands.
+The macro config file is created on the first run of 5zig-HUD, or if it does not exist. Macros are saved in the format `<macro name>;<command to run/text to send>` and are separated by newlines. You can manage macros via the config file, but to avoid potential issues, it is recommended to use commands.
+
+## Actions
+
+Actions allow you to run multiple commands in sequence. They can be managed with the commands `addAction`, `delAction`, and `listActions`. For example, if I wanted to add an action called "goHome" that teleported the player home (where home is X: 0 Y: 71 Z: 0) then sent "home" to chat, I would run `/5h addAction goHome /tp @s 0 71 0:home`. To list all actions, run `/5h listActions`. Actions can be used on 5zig-HUD commands as well as any other command, however, actions may not be recursive as this will lead to a crash. Actions may contain other actions or macros.
+
+### Actions config file:
+
+The actions config file is created on the first run of 5zig-HUD, or if it does not exist. Actions are saved in the format `<action name>;<command to run/text to send 1>:<command to run/text to send 2>...` and are separated by newlines. You can manage actions via the config file, but to avoid potential issues, it is recommended to use commands.
 
 ## Navigation System
 
@@ -171,3 +189,33 @@ Demo (see bottom right corner):
 The bedrock pillar is the destination
 
 ![NavDemo](https://raw.githubusercontent.com/doggo4242/5zig-HUD/main/NavDemo.png)
+
+## Contributor Notes
+
+### Adding commands
+Make a static function taking `String[]` and returning `IFormattableTextComponent` annotated with the annotation `@CommandParser.Command`. Optionally provide annotation fields `help` and/or `alias`, both taking `String`. `help` contains a help message displayed in `/5h help`, `alias` contains the command alias.
+
+The `String[]` passed to the function contains the command arguments, if any. If there are none, it will be `null`. Make sure to check for this. The return value is sent to the player, usually a success/failure message. If `null` is returned, no message is shown.
+
+Register your function(s) by calling the method `registerClassCommands()` in the `CommandParser` constructor. If the class containing your function(s) has a constructor you want to run on registration, pass a new instance to `registerClassCommands()` (Important: The instance is not stored, so all instance variables will be lost. Use static variables instead.). If not, just pass the `.class`.
+
+### Adding components to the HUD
+Make a class extending `HUDComponent`.
+
+In the constructor, initialize `componentText` and `componentImages`. Set them to `null` if you do not use them. 
+Otherwise, initialize them as an array of `HUDComponentText` or `HUDComponentImage` respectively. Don't forget to initialize each element. You may want to initialize them with a position, image, or text.
+
+Implement the method `public void updateComponent()`. 
+In this method, modify `componentText` and/or `componentImages` to reflect the state of the component. 
+Both `HUDComponentText` and `HUDComponentImage` have `x` and `y` properties of type `int` that should contain the desired x and y coordinates of the component. The width and height of the screen are provided as integer variables `scrWidth` and `scrHeight`. 
+
+The component is not shown when the boolean instance variable `disabled` is true. `disabled` is checked each time the component is updated, allowing it to be conditionally disabled.
+
+`HUDComponentText` contains a `text` property of type `String`; this should contain the text to be displayed.
+`HUDComponentImage` contains `height` and `width` properties of type `int` representing the height and width of the image. It also contains `image`, a `ResourceLocation` that should represent the image to be displayed.
+Various conveniences are also provided. 
+`defYSpacing` provides the default y spacing for components. 
+`defXPos` provides the default x position for components. 
+`mc` provides a `Minecraft` instance. 
+`player` provides the player instance. 
+`white`, `gray`, and `red` provide the colors white, gray, and red, to be used in colored text.
