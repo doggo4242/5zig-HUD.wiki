@@ -119,6 +119,8 @@ All commands are prefixed with `5h` or `/5h` (it does not matter which is used).
 
 `5h listAllCoords` lists location coordinates for all worlds, as well as global coordinates. alias: `5h lac`
 
+`5h renameCoords <location> <new name>` renames a location. Takes the name of the location and its desired name as arguments. `alias: 5h rc`
+
 `5h setLocationDimension <location> <0|1|2>` sets the dimension of a specified location and sets its world to the current world. Takes the name of the location and 0, 1, or 2 (representing the Overworld, Nether, and End, respectively) as arguments. alias: `5h sld`
 
 `5h nav <location>|<x> <y> <z>` navigates to a specified location. Takes the name of the location or x y and z coordinates as argument(s). alias: `5h n`
@@ -211,7 +213,9 @@ In this method, modify `componentText`, `componentTextGroups`, and `componentIma
 The component is not shown when the boolean instance variable `disabled` is true. `disabled` is checked each time the component is updated, allowing it to be conditionally disabled.
 
 `HUDComponentText` contains a `text` property of type `String`; this should contain the text to be displayed.
+
 `HUDComponentImage` contains `height` and `width` properties of type `int` representing the height and width of the image. It also contains `image`, a `ResourceLocation` that should represent the image to be displayed.
+
 `HUDComponentTextGroup` contains a `text` property of type `String`; this should contain the text to be displayed. It also contains `alignment`, a boolean that should represent the alignment (true for vertical, false for horizontal).
 Various conveniences are also provided. 
 `defYSpacing` provides the default y spacing for components. 
