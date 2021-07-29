@@ -1,4 +1,4 @@
-# 5zig-HUD
+# 5zig-HUD Wiki
 
 * [Install](#Install)
 * [Features](#Features)
@@ -16,6 +16,7 @@
   * [Actions config file](#Actions-config-file)
 * [Navigation System](#Navigation-System)
 * [Contributor Notes](#Contributor-Notes)
+* [Community](#Community)
 
 ## Install
 To install, download the latest release from the releases page, then move the .jar into your mods folder. 
@@ -120,8 +121,6 @@ All commands are prefixed with `5h` or `/5h` (it does not matter which is used).
 
 `5h setLocationDimension <location> <0|1|2>` sets the dimension of a specified location and sets its world to the current world. Takes the name of the location and 0, 1, or 2 (representing the Overworld, Nether, and End, respectively) as arguments. alias: `5h sld`
 
-`5h setLocationWorld <location>` sets the world of a specified location to the current world. Takes the name of the location as an argument. alias: `5h slw`
-
 `5h nav <location>|<x> <y> <z>` navigates to a specified location. Takes the name of the location or x y and z coordinates as argument(s). alias: `5h n`
 
 `5h setNavX <x>` sets the x coordinate of the navigation compass. Takes the desired x coordinate as an argument. alias: `5h snx`
@@ -151,7 +150,7 @@ Using the four commands `saveCoords`, `saveCurrentCoords`, `getCoords`, and `del
 
 ### Updating mappings for version 0.3.4+
 
-5zig-HUD v0.3.4 introduces an updated mapping system that now stores the dimension of the mapping and its world. This allows per-world (and possibly, in the future, per-dimension) mappings. The commands `setLocationDimension` and `setLocationWorld` allow you to update mappings from v0.3.3 and before to the new system. See [command docs](#commands) for usage instructions. It is strongly advised to update your mappings now as these commands and general support for the old system will be removed in a future release.
+5zig-HUD v0.3.4 introduces an updated mapping system that now stores the dimension of the mapping and its world. This allows per-world and per-dimension mappings. The command `setLocationDimension` allows you to update mappings from v0.3.3 and before to the new system. See [command docs](#commands) for usage instructions. It is strongly advised to update your mappings now as these commands and general support for the old system will be removed in a future release.
 
 ### Mapping config file:
 
@@ -202,20 +201,26 @@ Register your function(s) by calling the method `registerClassCommands()` in the
 ### Adding components to the HUD
 Make a class extending `HUDComponent`.
 
-In the constructor, initialize `componentText` and `componentImages`. Set them to `null` if you do not use them. 
-Otherwise, initialize them as an array of `HUDComponentText` or `HUDComponentImage` respectively. Don't forget to initialize each element. You may want to initialize them with a position, image, or text.
+In the constructor, call the super constructor, then initialize `componentText`, `componentImages`, and `componentTextGroups`. Set them to `null` if you do not use them. 
+Otherwise, initialize them as an array of `HUDComponentText`, `HUDComponentImage`, or `HUDComponentTextGroup` respectively. Don't forget to initialize each element. You may want to initialize them with a position, image, or text.
 
 Implement the method `public void updateComponent()`. 
-In this method, modify `componentText` and/or `componentImages` to reflect the state of the component. 
-Both `HUDComponentText` and `HUDComponentImage` have `x` and `y` properties of type `int` that should contain the desired x and y coordinates of the component. The width and height of the screen are provided as integer variables `scrWidth` and `scrHeight`. 
+In this method, modify `componentText`, `componentTextGroups`, and `componentImages` to reflect the state of the component. 
+`HUDComponentText`, `HUDComponentTextGroups`, and `HUDComponentImage` have `x` and `y` properties of type `int` that should contain the desired x and y coordinates of the component. The width and height of the screen are provided as integer variables `scrWidth` and `scrHeight`. 
 
 The component is not shown when the boolean instance variable `disabled` is true. `disabled` is checked each time the component is updated, allowing it to be conditionally disabled.
 
 `HUDComponentText` contains a `text` property of type `String`; this should contain the text to be displayed.
 `HUDComponentImage` contains `height` and `width` properties of type `int` representing the height and width of the image. It also contains `image`, a `ResourceLocation` that should represent the image to be displayed.
+`HUDComponentTextGroup` contains a `text` property of type `String`; this should contain the text to be displayed. It also contains `alignment`, a boolean that should represent the alignment (true for vertical, false for horizontal).
 Various conveniences are also provided. 
 `defYSpacing` provides the default y spacing for components. 
 `defXPos` provides the default x position for components. 
 `mc` provides a `Minecraft` instance. 
 `player` provides the player instance. 
 `white`, `gray`, and `red` provide the colors white, gray, and red, to be used in colored text.
+
+## Community
+If you would like to ask questions about the mod, make bug reports, and/or suggest changes and improvements, start a discussion on the [Github Discussions](https://github.com/doggo4242/5zig-HUD/discussions) page.
+
+If you would like to do one of the above and/or take part in beta testing, you can also join the [Discord server](https://discord.gg/wvBU8exFq3).
