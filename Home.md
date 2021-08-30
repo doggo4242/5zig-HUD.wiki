@@ -140,7 +140,7 @@ The alias of `5h dump` is `5h d`.
 
 The alias of `5h setDeathTimerAlignment` is `5h sdta`
 ### Arguments
-Commands that take arguments take one integer argument that goes after the command.
+Commands that take arguments take one or more integer/string argument(s) that go after the command.
 
 Example:
 
